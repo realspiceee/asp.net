@@ -32,6 +32,22 @@
                 </strong>
             </div>
             <div class="profile-info-item">
+                <span>Отчество</span>
+                <strong>@(string.IsNullOrWhiteSpace(Model.Account.Patronymic) ? "Не указано" : Model.Account.Patronymic)</strong>
+            </div>
+            <div class="profile-info-item">
+                <span>Дата рождения</span>
+                <strong>@(Model.Account.BirthDate?.ToString("dd.MM.yyyy") ?? "Не указана")</strong>
+            </div>
+            <div class="profile-info-item">
+                <span>Город</span>
+                <strong>@(string.IsNullOrWhiteSpace(Model.Account.City) ? "Не указан" : Model.Account.City)</strong>
+            </div>
+            <div class="profile-info-item">
+                <span>О себе</span>
+                <strong>@(string.IsNullOrWhiteSpace(Model.Account.About) ? "Не указано" : Model.Account.About)</strong>
+            </div>
+            <div class="profile-info-item">
                 <span>Количество резюме</span>
                 <strong>@Model.ResumeCount</strong>
             </div>
@@ -57,6 +73,27 @@
                 <input asp-for="Input.PhoneNumber" class="form-control" 
                     placeholder="+7...">
                 <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Patronymic" class="form-label">Отчество</label>
+                <input asp-for="Input.Patronymic" class="form-control" placeholder="Введите отчество">
+                <span asp-validation-for="Input.Patronymic" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.BirthDate" class="form-label">Дата рождения</label>
+                <input asp-for="Input.BirthDate" type="date" class="form-control">
+                <span asp-validation-for="Input.BirthDate" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.City" class="form-label">Город проживания</label>
+                <input asp-for="Input.City" class="form-control" placeholder="Например, Москва">
+                <span asp-validation-for="Input.City" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.About" class="form-label">Кратко о себе</label>
+                <textarea asp-for="Input.About" class="form-control" rows="3"
+                          placeholder="Расскажите немного о себе"></textarea>
+                <span asp-validation-for="Input.About" class="text-danger"></span>
             </div>
             <button type="submit" class="btn btn-dark">Сохранить изменения</button>
         </form>

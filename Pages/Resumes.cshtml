@@ -1,14 +1,18 @@
 @page
 @model ResumesModel
 
-<div class="resumes-page">
+@{
+    ViewData["Title"] = "Каталог резюме";
+}
+
+<div class="resumes-page content-page">
     <div class="resumes-heading">
         <div>
             <p class="home-label">
-                COLLEGEJOB
+                STUDENTJOB
             </p>
             <h1>Каталог резюме</h1>
-            <p>Знакомься со специалистами и их навыками</p>
+            <p>Анкеты студентов и их профессиональные навыки</p>
         </div>
 
         <a class="home-button" asp-page="/CreateResume">Создать резюме</a>
@@ -16,7 +20,7 @@
 
     <form method="get" class="resume-search-form">
         <div class="search-field">
-            <label for="search">Имя кандидата</label>
+            <label for="search">Поиск по имени</label>
             <input type="text" id="search" name="search" value="@Model.Search" placeholder="Например, Александр" />
         </div>
 
@@ -44,8 +48,8 @@
     @if (Model.Students.Count == 0)
     {
         <div class="resume-empty">
-            <h2>Пока нет резюме :(</h2>
-            <p>Стань первым - заполни свою анкету</p>
+            <h2>Пока нет резюме</h2>
+            <p>В каталоге пока нет анкет. Вы можете создать первую.</p>
 
             <a asp-page="/CreateResume">
                 Создать первое резюме
@@ -71,6 +75,17 @@
                         <p>
                             <strong>Телефон:</strong>
                             @student.Phone
+                        </p>
+                        <p>
+                            <strong>Желаемая зарплата:</strong>
+                            @(student.DesiredSalary.HasValue
+                                ? $"{student.DesiredSalary.Value:N0} ₽"
+                                : "Не указана")
+                        </p>
+                        <p>
+                            <strong>График работы:</strong>
+                            @(string.IsNullOrWhiteSpace(student.WorkSchedule)
+                                ? "Не указан" : student.WorkSchedule)
                         </p>
                         <p>
                             <strong>Технологии:</strong>

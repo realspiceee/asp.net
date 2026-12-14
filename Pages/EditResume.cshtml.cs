@@ -39,7 +39,10 @@ public class EditResumeModel : PageModel
             Speciality = student.Speciality,
             Course = student.Course,
             BirthDate = student.BirthDate,
-            Technologies = student.Technologies.ToArray()
+            Technologies = student.Technologies.ToArray(),
+            DesiredSalary = student.DesiredSalary,
+            WorkSchedule = student.WorkSchedule,
+            PortfolioUrl = student.PortfolioUrl
         };
         TechnologiesText = string.Join(" ", student.Technologies);
         return Page();
@@ -60,10 +63,15 @@ public class EditResumeModel : PageModel
         student.Course = Resume.Course;
         student.BirthDate = Resume.BirthDate;
         student.Technologies = TechnologiesText
-            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries)
             .Select(technology => technology.Trim())
             .Where(technology => technology.Length > 0)
             .ToArray();
+        student.DesiredSalary = Resume.DesiredSalary;
+        student.WorkSchedule = Resume.WorkSchedule;
+        student.PortfolioUrl = string.IsNullOrWhiteSpace(Resume.PortfolioUrl)
+            ? null
+            : Resume.PortfolioUrl.Trim();
         await _context.SaveChangesAsync();
         return RedirectToPage("/Resume", new { id = student.Id });
     }

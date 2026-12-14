@@ -1,6 +1,10 @@
 @page
 @model aspnetWebApp.Pages.MyResumesModel
 
+@{
+    ViewData["Title"] = "Мои резюме";
+}
+
 <div class="my-resumes-container">
     @Html.AntiForgeryToken()
     <div class="my-resumes-header">

@@ -1,14 +1,46 @@
 @page
 @model AboutModel
 
-<div class="home-page">
-    <section class="home-hero">
+@{
+    ViewData["Title"] = "О проекте";
+}
+
+<div class="content-page about-page">
+    <header class="page-heading">
+        <p class="section-eyebrow">STUDENTJOB</p>
         <h1>О проекте</h1>
+        <p>Платформа для создания и просмотра студенческих резюме.</p>
+    </header>
 
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate, facilis.</p>
+    <section class="about-card">
+        <h2>Что такое StudentJob?</h2>
+        <p>
+            StudentJob — учебный веб-проект, который помогает студентам
+            оформить информацию о себе, своих знаниях и профессиональных
+            интересах в виде анкеты.
+        </p>
+        <p>
+            Пользователь может создать резюме, указать специальность,
+            курс, технологии, желаемую зарплату, график работы и портфолио.
+            Созданные анкеты доступны в общем каталоге.
+        </p>
+    </section>
 
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis ad molestiae, laboriosam mollitia porro fuga
-            totam molestias praesentium dicta incidunt.</p>
-
-        </section>
-    </div>
+    <section class="about-grid">
+        <article class="about-item">
+            <span>01</span>
+            <h3>Личный профиль</h3>
+            <p>Основная информация о пользователе и возможность её редактирования.</p>
+        </article>
+        <article class="about-item">
+            <span>02</span>
+            <h3>Резюме студентов</h3>
+            <p>Создание, просмотр, изменение и удаление собственных анкет.</p>
+        </article>
+        <article class="about-item">
+            <span>03</span>
+            <h3>Каталог</h3>
+            <p>Просмотр опубликованных анкет и поиск по имени и специальности.</p>
+        </article>
+    </section>
+</div>

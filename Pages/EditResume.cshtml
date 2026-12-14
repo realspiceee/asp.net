@@ -1,6 +1,10 @@
 @page "/EditResume/{id}"
 @model EditResumeModel
 
+@{
+    ViewData["Title"] = "Редактирование резюме";
+}
+
 <div class="resume-detail-page">
     <a class="resume-back-link" asp-page="/Resume" asp-route-id="@Model.Resume.Id">
         Назад к резюме
@@ -48,6 +52,26 @@
                 <small>Например: HTML, CSS, JavaScript</small>
             </div>
 
+
+            <div class="edit-field">
+                <label asp-for="Resume.DesiredSalary">Желаемая зарплата (руб.)</label>
+                <input asp-for="Resume.DesiredSalary" type="number" min="0" step="1000"
+                       placeholder="Например, 30000">
+            </div>
+            <div class="edit-field">
+                <label asp-for="Resume.WorkSchedule">График работы</label>
+                <select asp-for="Resume.WorkSchedule">
+                    <option value="">Не выбран</option>
+                    <option value="Полный день">Полный день</option>
+                    <option value="Частичная занятость">Частичная занятость</option>
+                    <option value="Удалённая работа">Удалённая работа</option>
+                </select>
+            </div>
+            <div class="edit-field">
+                <label asp-for="Resume.PortfolioUrl">Ссылка на портфолио</label>
+                <input asp-for="Resume.PortfolioUrl" type="url"
+                       placeholder="https://example.com">
+            </div>
 
             <button type="submit" class="home-button">
                 Сохранить изменения

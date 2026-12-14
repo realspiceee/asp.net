@@ -2,7 +2,9 @@
 @model aspnetWebApp.Pages.Account.RegisterModel
 
 <div class="auth-container">
+    <p class="section-eyebrow">STUDENTJOB</p>
     <h1>Регистрация</h1>
+    <p class="auth-description">Создайте аккаунт, чтобы добавить своё резюме.</p>
 
     <form method="post" class="auth-form">
         <div>
@@ -25,5 +27,6 @@
     </form>
 
     <div asp-validation-summary="All"></div>
+    <p class="auth-switch">Уже есть аккаунт? <a asp-page="/Account/Login">Войти</a></p>
 </div>
 

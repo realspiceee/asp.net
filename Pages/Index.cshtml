@@ -1,41 +1,82 @@
-﻿@page
+@page
 @model IndexModel
+
+@{
+    ViewData["Title"] = "Главная";
+}
 
 <div class="home-page">
     <section class="home-hero">
-        <p class="home-label">COLLEGEJOB</p>
-        <h1>Твой следующий шаг в карьере</h1>
-        <p class="home-description">
-            Публикуй резюме, рассказывай о своих навыках,
-            и получи возможность для профессионального роста.
-        </p>
-
-        <div class="home-actions">
-            <a class="home-button" asp-page="/Resumes">Смотреть резюме</a>
-            <a class="home-button home-button-secondary" asp-page="/CreateResume">
-                Создать резюме
-            </a>
+        <div class="home-hero-content">
+            <p class="home-label">STUDENTJOB</p>
+            <h1>
+                Возможности для студентов.
+                <span>Первый шаг к карьере.</span>
+            </h1>
+            <p class="home-description">
+                Создавай резюме, рассказывай о своих навыках и знакомься
+                с анкетами других студентов.
+            </p>
+            <div class="home-actions">
+                <a class="home-button" asp-page="/Resumes">Открыть каталог</a>
+                <a class="home-button home-button-secondary" asp-page="/CreateResume">Создать резюме</a>
+            </div>
+        </div>
+        <div class="home-hero-decoration" aria-hidden="true">
+            <div class="hero-decoration-card">
+                <span class="hero-decoration-mark">SJ</span>
+                <span class="hero-decoration-line hero-decoration-line-long"></span>
+                <span class="hero-decoration-line"></span>
+                <span class="hero-decoration-line hero-decoration-line-short"></span>
+                <span class="hero-decoration-tag">Мои возможности</span>
+            </div>
         </div>
     </section>
 
-    <section class="home-features">
+    <section class="home-intro">
+        <div>
+            <p class="section-eyebrow">О ПЛАТФОРМЕ</p>
+            <h2>Всё необходимое для первого профессионального шага</h2>
+        </div>
+        <p>
+            StudentJob помогает студентам представить свои знания и навыки
+            в удобном формате. Заполни анкету и управляй своими резюме
+            в личном кабинете.
+        </p>
+    </section>
+
+    <section class="home-features" aria-label="Возможности платформы">
         <article class="home-feature">
+            <span class="feature-number">01</span>
+            <div class="feature-icon">↗</div>
             <h2>Создай резюме</h2>
-            <p>
-                Расскажи о себе, специальности и технологиях, которыми владеешь.
-            </p>
+            <p>Укажи специальность, курс, навыки и желаемые условия работы.</p>
+            <a asp-page="/CreateResume" class="feature-link">Заполнить анкету <span>→</span></a>
         </article>
+
         <article class="home-feature">
-            <h2>Найди кандидатов</h2>
-            <p>
-                Просматривай анкеты и найди специалиста с нужными навыками.
-            </p>
+            <span class="feature-number">02</span>
+            <div class="feature-icon feature-icon-plum">⌕</div>
+            <h2>Изучи каталог</h2>
+            <p>Просматривай анкеты студентов и находи интересные направления.</p>
+            <a asp-page="/Resumes" class="feature-link">Перейти в каталог <span>→</span></a>
         </article>
+
         <article class="home-feature">
-            <h2>Развивайся</h2>
-            <p>
-                Используй платформу как первый шаг к поиску стажировки или работы.
-            </p>
+            <span class="feature-number">03</span>
+            <div class="feature-icon feature-icon-mauve">◎</div>
+            <h2>Управляй профилем</h2>
+            <p>Обновляй личную информацию и редактируй свои резюме.</p>
+            <a asp-page="/Profile" class="feature-link">Мой профиль <span>→</span></a>
         </article>
+    </section>
+
+    <section class="home-bottom">
+        <div>
+            <p class="section-eyebrow">STUDENTJOB</p>
+            <h2>Начни с заполнения своей анкеты</h2>
+            <p>Добавь информацию о себе и своих профессиональных навыках.</p>
+        </div>
+        <a class="home-button" asp-page="/CreateResume">Создать резюме <span>↗</span></a>
     </section>
 </div>

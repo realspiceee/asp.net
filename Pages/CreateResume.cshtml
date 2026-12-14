@@ -1,34 +1,39 @@
 @page
 @model CreateResumeModel
 
-<div class="form-container">
+@{
+    ViewData["Title"] = "Создание резюме";
+}
 
-    <h1>Анкета студента</h1>
+<div class="form-container resume-form-container">
+
+    <p class="section-eyebrow">STUDENTJOB</p>
+    <h1>Создание резюме</h1>
 
     <p class="description">
-        Введите свои данные
+        Заполните информацию о себе и своих навыках
     </p>
 
     <form method="post">
         @Html.AntiForgeryToken()
 
         <div class="form-group">
-            <label>Имя-фамилия:</label>
-            <input type="text" name="Name" placeholder="Введите имя" required>
+            <label for="student-name">Имя и фамилия</label>
+            <input id="student-name" type="text" name="Name" placeholder="Введите имя" required>
         </div>
 
         <div class="form-group">
-            <label>Номер телефона:</label>
-            <input type="tel" name="Phone" placeholder="+7" required>
+            <label for="student-phone">Номер телефона</label>
+            <input id="student-phone" type="tel" name="Phone" placeholder="+7" required>
         </div>
 
         <div class="form-group">
-            <label>Email:</label>
-            <input type="email" name="Email" placeholder="email@example.com" required>
+            <label for="student-email">Email</label>
+            <input id="student-email" type="email" name="Email" placeholder="email@example.com" required>
         </div>
 
         <div class="form-group">
-            <label>Специальность:</label>
+            <label>Специальность</label>
 
             <div class="speciality">
 
@@ -48,7 +53,7 @@
             </div>
         </div>
         <div class="form-group">
-            <label for="courses">Курс:</label>
+            <label for="courses">Курс обучения</label>
             <select name="Course" id="courses">
                 <option value="1 курс">1 курс</option>
                 <option value="2 курс">2 курс</option>
@@ -57,11 +62,11 @@
             </select>
         </div>
         <div class="form-group">
-            <label for="">Дата рождения:</label>
-            <input type="date" name="BirthDate" required>
+            <label for="student-birthdate">Дата рождения</label>
+            <input id="student-birthdate" type="date" name="BirthDate" required>
         </div>
         <div class="form-group">
-            <label for="">Технологии:</label>
+            <label>Технологии и навыки</label>
             <div class="speciality">
                 <input type="checkbox" name="Technologies" value="HTML/CSS" id="html">
                 <label for="html">HTML/CSS</label>
@@ -76,8 +81,28 @@
                 <label for="python">Python</label>
             </div>
         </div>
+        <div class="form-group">
+            <label for="DesiredSalary">Желаемая зарплата, ₽</label>
+            <input type="number" id="DesiredSalary" name="DesiredSalary"
+                   min="0" step="1000" placeholder="Например, 30000">
+        </div>
+        <div class="form-group">
+            <label for="WorkSchedule">График работы:</label>
+            <select id="WorkSchedule" name="WorkSchedule">
+                <option value="">Не выбран</option>
+                <option value="Полный день">Полный день</option>
+                <option value="Частичная занятость">Частичная занятость</option>
+                <option value="Удалённая работа">Удалённая работа</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="PortfolioUrl">Ссылка на портфолио:</label>
+            <input type="url" id="PortfolioUrl" name="PortfolioUrl"
+                   placeholder="https://example.com">
+        </div>
+
         <button class="form-button" type="submit">
-            Отправить
+            Сохранить резюме
         </button>
         <button class="clear-button" type="reset">Очистить</button>
     </form>
@@ -120,6 +145,18 @@
             <div class="info-item">
                 <span>Технологии</span>
                 <strong id="result-technologies"></strong>
+            </div>
+            <div class="info-item">
+                <span>Желаемая зарплата</span>
+                <strong id="result-salary"></strong>
+            </div>
+            <div class="info-item">
+                <span>График работы</span>
+                <strong id="result-schedule"></strong>
+            </div>
+            <div class="info-item">
+                <span>Портфолио</span>
+                <strong id="result-portfolio"></strong>
             </div>
         </div>
 
@@ -180,7 +217,19 @@
                 document.querySelector("#result-speciality").textContent = data.speciality;
                 document.querySelector("#result-course").textContent = data.course;
                 document.querySelector("#result-birthdate").textContent = data.birthDate;
-                document.querySelector("#result-technologies").textContent = data.technologies;
+                document.querySelector("#result-technologies").textContent = (data.technologies || []).join(", ");
+                document.querySelector("#result-salary").textContent = data.desiredSalary == null ? "Не указана" : `${data.desiredSalary} ₽`;
+                document.querySelector("#result-schedule").textContent = data.workSchedule || "Не указан";
+                const portfolioResult = document.querySelector("#result-portfolio");
+                portfolioResult.textContent = data.portfolioUrl || "Не указано";
+                if (data.portfolioUrl) {
+                    const link = document.createElement("a");
+                    link.href = data.portfolioUrl;
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.textContent = data.portfolioUrl;
+                    portfolioResult.replaceChildren(link);
+                }
 
                 @* ПОКАЗЫВАЕМ АНКЕТУ СТУДЕНТА ЧЕРЕЗ СТИЛЬ DISPLAY: BLOCK *@
                     document.querySelector("#result").style.display = "block";
@@ -266,8 +315,16 @@
                                 Технологии: 
                             </span>
                             <strong>
-                                ${student.technologies.join(", ")}
+                                ${(student.technologies || []).join(", ")}
                             </strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Желаемая зарплата:</span>
+                            <strong>${student.desiredSalary == null ? "Не указана" : student.desiredSalary + " ₽"}</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>График работы:</span>
+                            <strong>${student.workSchedule || "Не указан"}</strong>
                         </div>
                     </div>
                     <button 

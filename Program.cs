@@ -36,6 +36,14 @@ builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
+// Создаём базу данных и применяем все ожидающие миграции при запуске.
+// Это гарантирует, что таблицы ASP.NET Core Identity (включая AspNetUsers) существуют.
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await dbContext.Database.MigrateAsync();
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

@@ -31,8 +31,14 @@ public class CreateResumeModel : PageModel
     public required string BirthDate { get; set; }
     [BindProperty]
     public string[] Technologies { get; set; } = Array.Empty<string>();
+    [BindProperty]
+    public decimal? DesiredSalary { get; set; }
+    [BindProperty]
+    public string? WorkSchedule { get; set; }
+    [BindProperty]
+    public string? PortfolioUrl { get; set; }
     // public static List<Student> Students { get; set; } = new();
-    public required string Message { get; set; }
+    public string? Message { get; set; }
     public void OnGet()
     {
     }
@@ -49,6 +55,9 @@ public class CreateResumeModel : PageModel
             Course = Course,
             BirthDate = BirthDate,
             Technologies = Technologies,
+            DesiredSalary = DesiredSalary,
+            WorkSchedule = WorkSchedule,
+            PortfolioUrl = string.IsNullOrWhiteSpace(PortfolioUrl) ? null : PortfolioUrl.Trim(),
             UserId = userId!
         };
         _context.Students.Add(student);

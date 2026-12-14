@@ -32,6 +32,14 @@ public class ProfileModel : PageModel
         public string DisplayName { get; set; } = "";
         [Phone(ErrorMessage = "Введите корректный номер телефона")]
         public string? PhoneNumber { get; set; }
+        [StringLength(50, ErrorMessage = "Максимум 50 символов")]
+        public string? Patronymic { get; set; }
+        [DataType(DataType.Date)]
+        public DateTime? BirthDate { get; set; }
+        [StringLength(100, ErrorMessage = "Максимум 100 символов")]
+        public string? City { get; set; }
+        [StringLength(500, ErrorMessage = "Максимум 500 символов")]
+        public string? About { get; set; }
     }
     public async Task<IActionResult> OnGetAsync()
     {
@@ -41,6 +49,10 @@ public class ProfileModel : PageModel
         Account = user;
         Input.DisplayName = user.DisplayName;
         Input.PhoneNumber = user.PhoneNumber;
+        Input.Patronymic = user.Patronymic;
+        Input.BirthDate = user.BirthDate;
+        Input.City = user.City;
+        Input.About = user.About;
         ResumeCount = await _context.Students
             .CountAsync(student => student.UserId == user.Id);
         return Page();
@@ -57,6 +69,10 @@ public class ProfileModel : PageModel
             return Page();
         user.DisplayName = Input.DisplayName.Trim();
         user.PhoneNumber = Input.PhoneNumber?.Trim();
+        user.Patronymic = Input.Patronymic?.Trim();
+        user.BirthDate = Input.BirthDate;
+        user.City = Input.City?.Trim();
+        user.About = Input.About?.Trim();
         var result = await _userManager.UpdateAsync(user);
         if (!result.Succeeded)
         {

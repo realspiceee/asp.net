@@ -1,6 +1,10 @@
 @page "{id:int}"
 @model ResumeModel
 
+@{
+    ViewData["Title"] = "Резюме";
+}
+
 <div class="resume-detail-page">
     <a class="resume-back-link" asp-page="/Resumes">
         Вернуться к каталогу
@@ -10,7 +14,7 @@
         <h1>@Model.Resume.Name</h1>
         <p class="resume-course">@Model.Resume.Course</p>
         <section class="resume-detail-section">
-            <h2>Контакнтная информация</h2>
+            <h2>Контактная информация</h2>
             <p>
                 <strong>Email:</strong>
                 @Model.Resume.Email
@@ -23,6 +27,33 @@
                 <strong>Дата рождения:</strong>
                 @(string.IsNullOrWhiteSpace(Model.Resume.BirthDate)
                 ? "Не указана" : Model.Resume.BirthDate)
+            </p>
+        </section>
+        <section class="resume-detail-section">
+            <h2>Пожелания по работе</h2>
+            <p>
+                <strong>Желаемая зарплата:</strong>
+                @(Model.Resume.DesiredSalary.HasValue
+                    ? $"{Model.Resume.DesiredSalary.Value:N0} ₽"
+                    : "Не указана")
+            </p>
+            <p>
+                <strong>График работы:</strong>
+                @(string.IsNullOrWhiteSpace(Model.Resume.WorkSchedule)
+                    ? "Не указан" : Model.Resume.WorkSchedule)
+            </p>
+            <p>
+                <strong>Портфолио:</strong>
+                @if (!string.IsNullOrWhiteSpace(Model.Resume.PortfolioUrl))
+                {
+                    <a href="@Model.Resume.PortfolioUrl" target="_blank" rel="noopener noreferrer">
+                        Открыть портфолио
+                    </a>
+                }
+                else
+                {
+                    <span>Не указано</span>
+                }
             </p>
         </section>
         <section class="resume-detail-section">
@@ -47,7 +78,7 @@
         <div class="resume-detail-actions">
             <a class="home-button" asp-page="/EditResume"
             asp-route-id="@Model.Resume.Id">Редактировать резюме</a>
-            <a class="home-button" asp-page="/Resumes">Вернуться к резюме</a>
+            <a class="home-button" asp-page="/Resumes">Вернуться в каталог</a>
         </div>
     </article>
 </div>
